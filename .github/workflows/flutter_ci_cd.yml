@@ -7,10 +7,9 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: # Memungkinkan pipeline dijalankan manual dari tab Actions GitHub
+  workflow_dispatch:
 
 jobs:
-  # Tahap 1: Continuous Integration (Analisis Kode & Unit Test)
   analyze_and_test:
     name: Analyze & Unit Test
     runs-on: ubuntu-latest
@@ -34,11 +33,10 @@ jobs:
       - name: Run unit tests (flutter test)
         run: flutter test
 
-  # Tahap 2: Continuous Delivery (Build APK Rilis)
   build_apk:
     name: Build Release APK
     runs-on: ubuntu-latest
-    needs: analyze_and_test # Hanya berjalan jika job analyze_and_test sukses
+    needs: analyze_and_test
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
 
     steps:
